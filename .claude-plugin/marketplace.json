@@ -1,0 +1,14 @@
+{
+  "name": "kataru",
+  "description": "kataru：話すだけで、エンジニアの職務経歴書と履歴書を作る Claude Code のスキル",
+  "owner": {
+    "name": "yocchan-git"
+  },
+  "plugins": [
+    {
+      "name": "kataru",
+      "source": "./",
+      "description": "話すだけで、エンジニアの根拠つきの強み・職務経歴書・履歴書を作るインタビュー"
+    }
+  ]
+}

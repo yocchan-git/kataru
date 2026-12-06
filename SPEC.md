@@ -42,7 +42,10 @@
 
 ### 置き場所
 - `skills/kataru/`（`SKILL.md`、`references/`、`templates/`、`scripts/`）
-- 手元では `~/.claude/skills/kataru` にシンボリックリンクを張って使う。将来はこのフォルダを GitHub でそのまま配れる形にする
+- 手元では `~/.claude/skills/kataru` にシンボリックリンクを張って使う
+- 配布（2026-12-06）：リポジトリ自体を Claude Code のプラグイン兼マーケットプレイスにした（`.claude-plugin/plugin.json`、`marketplace.json`）。`/plugin install kataru --marketplace <owner>/kataru` で入り、スキル名は `kataru:kataru`。手動でスキルのフォルダを置く方法も残す
+- スキルの中では、スクリプトや参照ファイルを `${CLAUDE_SKILL_DIR}` からの絶対パスで指す（プラグインでも手動でも同じに動く）
+- `scripts/evidence.sh`：インタビューで出たテーマをコミットの件数で裏付ける（作者の手動テストで、毎回手で grep していた作業をまとめた）
 
 ### 流れ
 1. 準備：出力先を用意し、途中経過のメモがあれば読んで再開する
