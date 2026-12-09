@@ -242,13 +242,14 @@ def main():
     out = a.out or os.path.join(md_dir, "rirekisho.pdf")
     photo = a.photo
     if not photo:
-        for name in ("photo.jpg", "photo.jpeg", "photo.png"):
+        for name in ("photo.jpg", "photo.jpeg", "photo.png", "photo.webp"):
             if os.path.exists(os.path.join(md_dir, name)):
                 photo = os.path.join(md_dir, name)
                 break
     photo_uri = ""
     if photo:
-        mime = "image/png" if photo.lower().endswith(".png") else "image/jpeg"
+        ext = os.path.splitext(photo)[1].lower()
+        mime = {".png": "image/png", ".webp": "image/webp"}.get(ext, "image/jpeg")
         photo_uri = f"data:{mime};base64," + base64.b64encode(open(photo, "rb").read()).decode()
 
     date, info, history, licenses, motive, wish, missing = parse(a.md)

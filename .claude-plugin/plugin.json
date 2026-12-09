@@ -1,6 +1,6 @@
 {
   "name": "kataru",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "話すだけで、エンジニアの根拠つきの強み・職務経歴書・履歴書を作るインタビュー。git と GitHub の履歴を手がかりに、思い出せない実績を引き出す。",
   "author": { "name": "yocchan-git" },
   "repository": "https://github.com/yocchan-git/kataru",

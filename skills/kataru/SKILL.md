@@ -12,8 +12,13 @@ description: エンジニアが話すだけで、根拠つきの強み・職務�
 このスキルのファイルは `${CLAUDE_SKILL_DIR}` にある。スクリプトは `"${CLAUDE_SKILL_DIR}/scripts/<名前>"` のように絶対パスで実行し、参照ファイルとテンプレートも同じフォルダから読む。以下で `scripts/`・`references/`・`templates/` と書いたものは、すべて `${CLAUDE_SKILL_DIR}` の下を指す。
 
 ## 必要なもの
-- 必須：git。PR とレビューの集計には gh（ログイン済み）と jq。PDF には python3 と Google Chrome（Chromium、Edge でも可）
-- 最初に `command -v git gh jq python3` で確かめ、足りないものは「なくても進められること」と一緒に伝える（gh がなければ PR の集計を飛ばす、Chrome がなければ HTML を書き出してブラウザで PDF に印刷してもらう）
+- git、gh（ログイン済み）と jq、python3 と Google Chrome（Chromium、Edge でも可）。全部そろえてから始めるのをすすめる
+  - git：コミットの履歴を集める
+  - gh と jq：自分が出した PR とレビューした PR を集める。履歴から強みを掘り出すのが kataru の一番大事なところなので、ここが欠けると根拠が弱くなる
+  - python3 と Chrome：職務経歴書と履歴書を PDF にする
+- 最初に `"${CLAUDE_SKILL_DIR}/scripts/check.sh"` を実行して、何が足りないかを確かめる（何もインストールしない）。全部そろっていれば一言伝えて次へ進む
+- 足りないものがあれば、足りないとできなくなることを伝え、「インストールしましょうか？」と聞く。OK なら入れる（macOS なら Homebrew。gh のログインは `gh auth login` を本人に実行してもらう）。入れたら `check.sh` をもう一度実行して確かめる
+- 入れずに進めるのは、ユーザーがそれを選んだときだけ。そのときは gh がなければ PR の集計を飛ばし、Chrome がなければ HTML を書き出してブラウザで PDF に印刷してもらう
 
 ## 守ること（最優先）
 
@@ -66,7 +71,7 @@ description: エンジニアが話すだけで、根拠つきの強み・職務�
 - 根拠つきの強み：`templates/strengths.md`
 - まず Markdown で書いて本人と直し、できたら PDF にする（応募には PDF が使われることが多い）
   - 職務経歴書：`"${CLAUDE_SKILL_DIR}/scripts/shokumu_pdf.py" <書き込み先>/shokumu-keirekisho.md`。決まった書式はないので読みやすさを優先する（職務要約は段落と箇条書きに分け、詰め込まない）。氏名は `rirekisho.md` から入る
-  - 履歴書：`"${CLAUDE_SKILL_DIR}/scripts/rirekisho_pdf.py" <書き込み先>/rirekisho.md`。厚生労働省の様式例に沿った A4 2枚。写真は `photo.jpg` を同じフォルダに置けば入る。空いている欄を表示する
+  - 履歴書：`"${CLAUDE_SKILL_DIR}/scripts/rirekisho_pdf.py" <書き込み先>/rirekisho.md`。厚生労働省の様式例に沿った A4 2枚。写真は `photo.jpg`（`.png`、`.webp` も可）を同じフォルダに置くか、`--photo <画像のパス>` で渡せば入る。空いている欄を表示する
   - Word が必要と言われたら、そのときに相談する
 
 書き終えたら、ファイルの場所を伝え、気になるところを一緒に直す。最後に、次の2つを聞いて `progress.md` に残す（このスキルを改善するため）。答えてもらえなければ、聞き直さない。

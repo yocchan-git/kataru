@@ -51,7 +51,7 @@ Claude Code で「職務経歴書を作りたい」と話しかけるか、`/kat
 | ファイル | 中身 |
 |---|---|
 | `shokumu-keirekisho.md` / `.pdf` | 職務経歴書 |
-| `rirekisho.md` / `.pdf` | 履歴書（厚生労働省の様式例）。写真は `photo.jpg` を置けば入る |
+| `rirekisho.md` / `.pdf` | 履歴書（厚生労働省の様式例）。写真は `photo.jpg`（`.png`、`.webp` も可）を置けば入る |
 | `strengths.md` | 根拠つきの強み。根拠のエピソード、履歴の証拠、成果、面接での話し方 |
 | `timeline.md`、`notes.md`、`progress.md` | 履歴のタイムライン、インタビューのメモ、進み具合 |
 
@@ -65,9 +65,11 @@ Claude Code で「職務経歴書を作りたい」と話しかけるか、`/kat
 ## 必要なもの
 
 - [Claude Code](https://code.claude.com/)
-- git
-- （任意）[gh](https://cli.github.com/)（ログイン済み）と jq：自分が出した PR とレビューした PR を集計する
-- （任意）python3 と Google Chrome（Chromium、Edge でも可）：職務経歴書と履歴書を PDF にする
+- git：コミットの履歴を集める
+- [gh](https://cli.github.com/)（ログイン済み）と jq：自分が出した PR とレビューした PR を集計する
+- python3 と Google Chrome（Chromium、Edge でも可）：職務経歴書と履歴書を PDF にする
+
+全部そろえてから使うのをおすすめします。kataru は最初に道具がそろっているかを確かめ、足りなければインストールするかを聞きます。入れずに進めることもでき、その場合は PR とレビューの集計や PDF への書き出しを飛ばします。
 
 macOS で動作を確認しています。
 
@@ -78,6 +80,7 @@ macOS で動作を確認しています。
 | `skills/kataru/SKILL.md` | インタビューの流れと原則 |
 | `skills/kataru/references/` | 各フェーズの詳しい進め方、守秘のルール |
 | `skills/kataru/templates/` | 職務経歴書・履歴書・強みのテンプレート |
+| `skills/kataru/scripts/check.sh` | 始める前に、道具がそろっているかを確かめる |
 | `skills/kataru/scripts/collect.sh` | git と gh から、時期ごとのタイムラインの素材を集める |
 | `skills/kataru/scripts/evidence.sh` | 話に出たテーマ（例：「Vue 3 に上げた」）を、コミットの件数で裏付ける |
 | `skills/kataru/scripts/shokumu_pdf.py`、`rirekisho_pdf.py` | 職務経歴書と履歴書を PDF にする |
